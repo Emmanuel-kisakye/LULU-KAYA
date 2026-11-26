@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import ClientReviewsSection, { type ClientReview } from "./client-reviews";
-import DeferredMap from "./deferred-map";
 import HeroSection from "./hero-section";
 import ImageOverlayCard from "./image-overlay-card";
 import ProductSizeVisualizer, { type VisualizedProduct } from "./product-size-visualizer";
@@ -387,9 +386,12 @@ export default function Home() {
           </dl>
         </div>
         <div className="homeloc-map">
-          <DeferredMap
+          <iframe
             src="https://maps.google.com/maps?q=0.350288%2C32.5981208&z=16&output=embed"
             title="Lulu Kaya Perfumes on Google Maps"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
           />
         </div>
       </section>

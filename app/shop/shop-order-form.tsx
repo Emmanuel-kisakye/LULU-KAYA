@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   SignatureScentCard,
   type SignatureScentPerfume,
@@ -298,6 +299,16 @@ export default function ShopOrderForm({
   const [isCartHydrated, setIsCartHydrated] = useState(false);
   const [cartMessage, setCartMessage] = useState("");
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [cartMount, setCartMount] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const mount = document.getElementById("header-cart-slot");
+    if (!mount) {
+      throw new Error("The shop cart header slot is missing.");
+    }
+
+    setCartMount(mount);
+  }, []);
 
   useEffect(() => {
     const syncOrderModeWithHash = () => {
@@ -758,6 +769,35 @@ export default function ShopOrderForm({
     }
   };
 
+  const cartTrigger = (
+    <button
+      aria-controls="shop-cart-panel"
+      aria-expanded={isCartOpen}
+      aria-label={
+        isCartHydrated
+          ? `${isCartOpen ? "Close" : "Open"} ${orderMode} cart, ${activeCartCount} ${orderMode === "wholesale" ? "bottles" : activeCartCount === 1 ? "item" : "items"}`
+          : "Loading saved cart"
+      }
+      className="shop-cart-trigger"
+      disabled={!isCartHydrated}
+      onClick={() => setIsCartOpen((open) => !open)}
+      type="button"
+    >
+      <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+        <path
+          d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.7"
+        />
+        <circle cx="10" cy="20" r="1" fill="currentColor" />
+        <circle cx="18" cy="20" r="1" fill="currentColor" />
+      </svg>
+      <span aria-hidden="true" className="shop-cart-count">{activeCartCount}</span>
+    </button>
+  );
+
   return (
     <section className="shop-order" aria-label="Choose perfumes and add them to your cart">
       <div className="shop-order-type">
@@ -1150,32 +1190,7 @@ export default function ShopOrderForm({
         )}
       </div>
 
-      <button
-        aria-controls="shop-cart-panel"
-        aria-expanded={isCartOpen}
-        aria-label={
-          isCartHydrated
-            ? `${isCartOpen ? "Close" : "Open"} ${orderMode} cart, ${activeCartCount} ${orderMode === "wholesale" ? "bottles" : activeCartCount === 1 ? "item" : "items"}`
-            : "Loading saved cart"
-        }
-        className="shop-cart-trigger"
-        disabled={!isCartHydrated}
-        onClick={() => setIsCartOpen((open) => !open)}
-        type="button"
-      >
-        <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
-          <path
-            d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.7"
-          />
-          <circle cx="10" cy="20" r="1" fill="currentColor" />
-          <circle cx="18" cy="20" r="1" fill="currentColor" />
-        </svg>
-        <span aria-hidden="true" className="shop-cart-count">{activeCartCount}</span>
-      </button>
+      {cartMount && createPortal(cartTrigger, cartMount)}
 
       <aside
         aria-label={`${orderMode === "wholesale" ? "Wholesale" : "Retail"} shopping cart`}

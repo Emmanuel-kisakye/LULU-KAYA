@@ -82,7 +82,7 @@ export default function HeroSection() {
         <div className="hero-copy hero-copy-visible">
           <p className="eyebrow">Where Beauty Finds Refuge · Bukoto, Kampala</p>
           <h1 id="hero-title">
-            Perfume oils from <br /><span>UGX 5,000.</span>
+            Perfume oils from <br /><span>UGX 5,000</span>
           </h1>
           <p className="hero-description">
             Over 250 scents in seven sizes. <br />

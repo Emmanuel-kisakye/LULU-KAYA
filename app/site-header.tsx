@@ -160,24 +160,6 @@ export default function SiteHeader() {
         />
       </Link>
 
-      <button
-        className="menu-toggle"
-        type="button"
-        aria-label={isMobileMenuOpen ? "Close navigation" : "Open navigation"}
-        aria-expanded={isMobileMenuOpen}
-        aria-controls="primary-nav"
-        onClick={() => {
-          setIsMobileMenuOpen((isOpen) => !isOpen);
-          setOpenMenu(null);
-        }}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d={isMobileMenuOpen ? "m6 6 12 12M18 6 6 18" : "M4 6h16M4 12h16M4 18h16"}
-          />
-        </svg>
-      </button>
-
       <nav
         className={`primary-nav${isMobileMenuOpen ? " is-mobile-open" : ""}`}
         id="primary-nav"
@@ -205,14 +187,38 @@ export default function SiteHeader() {
         </Link>
       </nav>
 
-      <Link
-        className="header-cta"
-        href="/contact"
-        aria-current={pathname === "/contact" ? "page" : undefined}
-        onClick={closeMenus}
-      >
-        Contact Us
-      </Link>
+      <div className="header-actions">
+        <div
+          className="header-cart-slot"
+          id="header-cart-slot"
+          hidden={pathname !== "/shop"}
+        />
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={isMobileMenuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="primary-nav"
+          onClick={() => {
+            setIsMobileMenuOpen((isOpen) => !isOpen);
+            setOpenMenu(null);
+          }}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d={isMobileMenuOpen ? "m6 6 12 12M18 6 6 18" : "M4 6h16M4 12h16M4 18h16"}
+            />
+          </svg>
+        </button>
+        <Link
+          className="header-cta"
+          href="/contact"
+          aria-current={pathname === "/contact" ? "page" : undefined}
+          onClick={closeMenus}
+        >
+          Contact Us
+        </Link>
+      </div>
 
       <div
         className="nav-dropdown-panel"
