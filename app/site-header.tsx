@@ -45,6 +45,7 @@ type MenuId = (typeof menuGroups)[number]["id"];
 export default function SiteHeader() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const activeMenu = menuGroups.find((group) => group.id === openMenu);
@@ -76,15 +77,19 @@ export default function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    if (!openMenu) return;
+    if (!openMenu && !isMobileMenuOpen) return;
 
+    const closeMenus = () => {
+      setOpenMenu(null);
+      setIsMobileMenuOpen(false);
+    };
     const closeOnOutsideClick = (event: PointerEvent) => {
       if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
-        setOpenMenu(null);
+        closeMenus();
       }
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenMenu(null);
+      if (event.key === "Escape") closeMenus();
     };
 
     document.addEventListener("pointerdown", closeOnOutsideClick);
@@ -94,10 +99,14 @@ export default function SiteHeader() {
       document.removeEventListener("pointerdown", closeOnOutsideClick);
       document.removeEventListener("keydown", closeOnEscape);
     };
-  }, [openMenu]);
+  }, [isMobileMenuOpen, openMenu]);
 
   const toggleMenu = (id: MenuId) => {
     setOpenMenu((currentMenu) => (currentMenu === id ? null : id));
+  };
+  const closeMenus = () => {
+    setOpenMenu(null);
+    setIsMobileMenuOpen(false);
   };
 
   const menuTrigger = (group: (typeof menuGroups)[number], className = "") => (
@@ -108,7 +117,12 @@ export default function SiteHeader() {
       aria-current={activeNavGroup === group.id ? "page" : undefined}
       aria-controls="primary-nav-dropdown"
       onPointerEnter={(event) => {
-        if (event.pointerType === "mouse") setOpenMenu(group.id);
+        if (
+          event.pointerType === "mouse" &&
+          window.matchMedia("(min-width: 951px)").matches
+        ) {
+          setOpenMenu(group.id);
+        }
       }}
       onClick={() => toggleMenu(group.id)}
     >
@@ -130,21 +144,49 @@ export default function SiteHeader() {
         }
       }}
     >
-      <Link className="brand nav-brand" href="/#home" aria-label="Lulu Kaya home">
+      <Link
+        className="brand nav-brand"
+        href="/#home"
+        aria-label="Lulu Kaya home"
+        onClick={closeMenus}
+      >
         <Image
-          src="/reference/img/nav-logo.png"
+          src="/reference/img/nav-logo-optimized.webp"
           alt=""
           width={569}
           height={144}
-          priority
+          loading="eager"
+          fetchPriority="low"
         />
       </Link>
 
-      <nav className="primary-nav" aria-label="Main navigation">
+      <button
+        className="menu-toggle"
+        type="button"
+        aria-label={isMobileMenuOpen ? "Close navigation" : "Open navigation"}
+        aria-expanded={isMobileMenuOpen}
+        aria-controls="primary-nav"
+        onClick={() => {
+          setIsMobileMenuOpen((isOpen) => !isOpen);
+          setOpenMenu(null);
+        }}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d={isMobileMenuOpen ? "m6 6 12 12M18 6 6 18" : "M4 6h16M4 12h16M4 18h16"}
+          />
+        </svg>
+      </button>
+
+      <nav
+        className={`primary-nav${isMobileMenuOpen ? " is-mobile-open" : ""}`}
+        id="primary-nav"
+        aria-label="Main navigation"
+      >
         <Link
           href="/#home"
           aria-current={pathname === "/" ? "page" : undefined}
-          onClick={() => setOpenMenu(null)}
+          onClick={closeMenus}
         >
           Home
         </Link>
@@ -153,13 +195,21 @@ export default function SiteHeader() {
             {menuTrigger(group)}
           </span>
         ))}
+        <Link
+          className="mobile-contact-link"
+          href="/contact"
+          aria-current={pathname === "/contact" ? "page" : undefined}
+          onClick={closeMenus}
+        >
+          Contact Us
+        </Link>
       </nav>
 
       <Link
         className="header-cta"
         href="/contact"
         aria-current={pathname === "/contact" ? "page" : undefined}
-        onClick={() => setOpenMenu(null)}
+        onClick={closeMenus}
       >
         Contact Us
       </Link>
@@ -177,15 +227,15 @@ export default function SiteHeader() {
               {activeMenu.items.map((item) => (
                 <li key={item.label}>
                   {item.href === "/shop#retail" ? (
-                    <ShopModeLink mode="retail" onClick={() => setOpenMenu(null)}>
+                    <ShopModeLink mode="retail" onClick={closeMenus}>
                       {item.label}
                     </ShopModeLink>
                   ) : item.href === "/shop#wholesale" ? (
-                    <ShopModeLink mode="wholesale" onClick={() => setOpenMenu(null)}>
+                    <ShopModeLink mode="wholesale" onClick={closeMenus}>
                       {item.label}
                     </ShopModeLink>
                   ) : (
-                    <Link href={item.href} onClick={() => setOpenMenu(null)}>
+                    <Link href={item.href} onClick={closeMenus}>
                       {item.label}
                     </Link>
                   )}

@@ -112,10 +112,10 @@ export default function BusinessPage() {
             </p>
           </div>
           <div className="ggrid photos">
-            <Image className="wide" src="/reference/img/bottles.jpg" alt="Lulu Kaya perfume bottles in 50 ml, 100 ml and 30 ml" width={1400} height={1061} />
-            <Image src="/reference/img/bottle-30ml.jpg" alt="Lulu Kaya 30 ml bottle" width={640} height={800} />
-            <Image src="/reference/img/bottle-50ml.jpg" alt="Lulu Kaya 50 ml bottle" width={640} height={800} />
-            <Image src="/reference/img/bottle-100ml.jpg" alt="Lulu Kaya 100 ml bottle" width={640} height={800} />
+            <Image className="wide" src="/reference/img/bottles-optimized.webp" alt="Lulu Kaya perfume bottles in 50 ml, 100 ml and 30 ml" width={1400} height={1061} />
+            <Image src="/reference/img/bottle-30ml-optimized.webp" alt="Lulu Kaya 30 ml bottle" width={640} height={800} />
+            <Image src="/reference/img/bottle-50ml-optimized.webp" alt="Lulu Kaya 50 ml bottle" width={640} height={800} />
+            <Image src="/reference/img/bottle-100ml-optimized.webp" alt="Lulu Kaya 100 ml bottle" width={640} height={800} />
           </div>
         </div>
       </section>
@@ -167,7 +167,7 @@ export default function BusinessPage() {
           <div className="tgrid">
             {team.map(([name, role, image]) => (
               <figure className="tm" key={name}>
-                <Image src={`/reference/team/${image}`} alt={name} width={640} height={800} />
+                <Image src={`/reference/team/${image.replace(/\.webp$/, "-optimized.webp")}`} alt={name} width={640} height={800} />
                 <figcaption><b>{name}</b><span>{role}</span></figcaption>
               </figure>
             ))}

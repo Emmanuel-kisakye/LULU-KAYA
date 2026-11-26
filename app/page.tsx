@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ClientReviewsSection, { type ClientReview } from "./client-reviews";
+import DeferredMap from "./deferred-map";
 import HeroSection from "./hero-section";
 import ImageOverlayCard from "./image-overlay-card";
 import ProductSizeVisualizer, { type VisualizedProduct } from "./product-size-visualizer";
@@ -31,21 +32,21 @@ const perfumeOil: VisualizedProduct = {
     {
       id: "30ml",
       volumeMl: 30,
-      image: "/reference/img/30ml.png",
+      image: "/reference/img/30ml-optimized.webp",
       price: retailPriceFor(30),
       imageScale: 0.68,
     },
     {
       id: "50ml",
       volumeMl: 50,
-      image: "/reference/img/50ml.png",
+      image: "/reference/img/50ml-optimized.webp",
       price: retailPriceFor(50),
       imageScale: 0.82,
     },
     {
       id: "100ml",
       volumeMl: 100,
-      image: "/reference/img/100ml.png",
+      image: "/reference/img/100ml-optimized.webp",
       price: retailPriceFor(100),
       imageScale: 1,
     },
@@ -310,7 +311,7 @@ export default function Home() {
        <section className="meaning-section" id="meaning" aria-labelledby="meaning-title">
         <Image
           className="meaning-logo"
-          src="/reference/img/lulukaya-logo.png"
+          src="/reference/img/lulukaya-logo-optimized.webp"
           alt="Lulu Kaya, Where Beauty Finds Refuge"
           width={720}
           height={675}
@@ -341,13 +342,19 @@ export default function Home() {
 
       <section className="signature-scent" aria-labelledby="signature-scent-title">
         <div className="signature-scent-image">
-          <Image
-            src="/reference/img/signature-scent.webp"
-            alt="Lulu Kaya perfume bottles surrounded by flowers and greenery"
-            width={1456}
-            height={1088}
-            sizes="(max-width: 760px) 120vw, 64vw"
-          />
+          <picture>
+            <source
+              media="(max-width: 760px)"
+              srcSet="/reference/img/signature-scent-mobile-optimized.webp"
+            />
+            <Image
+              src="/reference/img/signature-scent-optimized.webp"
+              alt="Lulu Kaya perfume bottles surrounded by flowers and greenery"
+              width={1456}
+              height={1088}
+              sizes="(max-width: 760px) 120vw, 64vw"
+            />
+          </picture>
         </div>
         <div className="signature-scent-copy">
           <h2 id="signature-scent-title">Some signature scents</h2>
@@ -380,12 +387,9 @@ export default function Home() {
           </dl>
         </div>
         <div className="homeloc-map">
-          <iframe
+          <DeferredMap
             src="https://maps.google.com/maps?q=0.350288%2C32.5981208&z=16&output=embed"
             title="Lulu Kaya Perfumes on Google Maps"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
           />
         </div>
       </section>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "./contact-form";
+import DeferredMap from "../deferred-map";
 import siteData from "../site-data.json";
 
 export const metadata: Metadata = {
@@ -91,12 +92,9 @@ export default function ContactPage() {
           </dl>
         </div>
         <div className="homeloc-map">
-          <iframe
+          <DeferredMap
             src="https://maps.google.com/maps?q=0.350288%2C32.5981208&z=16&output=embed"
             title="Lulu Kaya Perfumes on Google Maps"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
           />
         </div>
       </section>

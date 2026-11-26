@@ -1,22 +1,50 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { shouldUseStaticHero } from "./hero-navigation-state";
 import ShopModeLink from "./shop/shop-mode-link";
 
 export default function HeroSection() {
   const [isStaticReturn] = useState(shouldUseStaticHero);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const [videoError, setVideoError] = useState(false);
+
+  useEffect(() => {
+    if (
+      isStaticReturn ||
+      window.matchMedia("(max-width: 760px)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    let timer: number | undefined;
+    const loadVideoAfterPageLoad = () => {
+      timer = window.setTimeout(() => setShouldLoadVideo(true), 2000);
+    };
+
+    if (document.readyState === "complete") {
+      loadVideoAfterPageLoad();
+    } else {
+      window.addEventListener("load", loadVideoAfterPageLoad, { once: true });
+    }
+
+    return () => {
+      window.removeEventListener("load", loadVideoAfterPageLoad);
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, [isStaticReturn]);
 
   return (
     <section
-      className={`hero${videoError ? " hero-video-error" : ""}${isStaticReturn ? " hero-static" : ""}`}
+      className={`hero${videoReady ? " hero-video-ready" : ""}${videoError ? " hero-video-error" : ""}${isStaticReturn ? " hero-static" : ""}`}
       id="home"
       aria-labelledby="hero-title"
     >
       <div className="hero-image">
-        {!isStaticReturn && (
+        {shouldLoadVideo && (
           <video
             className="hero-video"
             src="/reference/img/HeroVid.mp4"
@@ -25,22 +53,30 @@ export default function HeroSection() {
             autoPlay
             muted
             playsInline
-            preload="auto"
-            poster="/reference/img/Heroimg.jpg"
+            preload="none"
+            poster="/reference/img/hero-optimized.webp"
+            onPlaying={() => setVideoReady(true)}
             onError={() => setVideoError(true)}
             aria-hidden="true"
             tabIndex={-1}
           />
         )}
-        <Image
-          className="hero-poster"
-          src="/reference/img/Heroimg.jpg"
-          alt=""
-          fill
-          preload
-          sizes="100vw"
-          aria-hidden="true"
-        />
+        <picture>
+          <source
+            media="(max-width: 760px)"
+            srcSet="/reference/img/hero-mobile-optimized.webp"
+          />
+          <Image
+            className="hero-poster"
+            src="/reference/img/hero-optimized.webp"
+            alt=""
+            fill
+            loading="eager"
+            fetchPriority="high"
+            sizes="100vw"
+            aria-hidden="true"
+          />
+        </picture>
       </div>
       <div className="hero-inner">
         <div className="hero-copy hero-copy-visible">

@@ -120,7 +120,6 @@ export default function ProductSizeVisualizer({
                           : ""
                       }
                       fill
-                      priority={firstSize.id === size.id}
                       sizes="(max-width: 760px) 75vw, 38vw"
                     />
                   </div>

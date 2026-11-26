@@ -101,8 +101,11 @@ body {
 
 .primary-nav {
   display: flex;
+  width: fit-content;
+  max-width: 100%;
   align-items: center;
   justify-content: center;
+  justify-self: center;
   gap: 2px;
   padding: 5px;
   border-radius: 999px;
@@ -194,6 +197,32 @@ body {
   white-space: nowrap;
 }
 
+.menu-toggle,
+.mobile-contact-link {
+  display: none;
+}
+
+.menu-toggle {
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(216 174 54 / 34%);
+  border-radius: 50%;
+  background: #151515;
+  color: #f5f4f1;
+  cursor: pointer;
+}
+
+.menu-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
 .header-cta:hover,
 .hero-cta:hover {
   transform: translateY(-2px);
@@ -259,7 +288,8 @@ body {
 
 .nav-menu-trigger:focus-visible,
 .primary-nav a:focus-visible,
-.header-cta:focus-visible {
+.header-cta:focus-visible,
+.menu-toggle:focus-visible {
   outline: 2px solid #a76e36;
   outline-offset: 2px;
 }
@@ -293,6 +323,10 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center top;
+}
+
+.hero-image picture {
+  display: contents;
 }
 
 .hero-video,
@@ -824,6 +858,37 @@ body {
   border: 0;
 }
 
+.deferred-map {
+  display: grid;
+  width: 100%;
+  min-height: inherit;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(167 110 54 / 15%), transparent 58%),
+    #111;
+}
+
+.deferred-map button {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid rgb(216 174 54 / 58%);
+  border-radius: 999px;
+  background: #a76e36;
+  color: #fff;
+  cursor: pointer;
+  font: 600 0.92rem var(--body);
+}
+
+.deferred-map button:hover {
+  background: #8d592b;
+}
+
+.deferred-map button:focus-visible {
+  outline: 2px solid #d8ae36;
+  outline-offset: 3px;
+}
+
 .contact-page {
   width: 100%;
   max-width: 1600px;
@@ -1162,6 +1227,10 @@ body {
 
 .signature-scent-image {
   min-width: 0;
+}
+
+.signature-scent-image picture {
+  display: block;
 }
 
 .signature-scent-image img {
@@ -1874,6 +1943,39 @@ body {
   text-underline-offset: 3px;
 }
 
+.whatsapp-float {
+  position: fixed;
+  z-index: 20;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  border: 2px solid rgb(255 255 255 / 90%);
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 38%);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px);
+  background: #1fbd5b;
+}
+
+.whatsapp-float:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.whatsapp-float svg {
+  width: 34px;
+  height: 34px;
+  fill: currentColor;
+}
+
 @media (max-width: 950px) {
   .footer-main {
     grid-template-columns: minmax(0, 1fr);
@@ -1883,9 +1985,106 @@ body {
   .footer-link-groups {
     max-width: 650px;
   }
+
+  .site-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+    min-height: 72px;
+    padding: 10px 24px;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+    justify-self: end;
+  }
+
+  .primary-nav {
+    display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    max-height: calc(100svh - 96px);
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+    padding: 8px 0 4px;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .primary-nav.is-mobile-open {
+    display: flex;
+  }
+
+  .primary-nav a,
+  .primary-nav .nav-menu-trigger {
+    width: 100%;
+    min-height: 48px;
+    justify-content: space-between;
+    padding-inline: 16px;
+    border-radius: 10px;
+    color: #f5f4f1;
+    font-size: 0.98rem;
+  }
+
+  .primary-nav a:hover,
+  .primary-nav a[aria-current="page"],
+  .primary-nav .nav-menu-trigger:hover,
+  .primary-nav .nav-menu-trigger[aria-expanded="true"],
+  .primary-nav .nav-menu-trigger[aria-current="page"] {
+    background: #171717;
+    color: #d8ae36;
+  }
+
+  .nav-menu {
+    display: block;
+  }
+
+  .mobile-contact-link {
+    display: flex;
+    min-height: 48px;
+    justify-content: center !important;
+    margin-top: 6px;
+    border-radius: 999px !important;
+    background: var(--gold);
+    color: #fff !important;
+  }
+
+  .nav-dropdown-panel {
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    padding: 12px 0;
+    transform: none;
+    border: 0;
+    border-top: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
 }
 
 @media (max-width: 760px) {
+  .whatsapp-float {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: 56px;
+    height: 56px;
+  }
+
+  .whatsapp-float svg {
+    width: 31px;
+    height: 31px;
+  }
+
   .footer-link-groups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 24px;
@@ -1921,14 +2120,12 @@ body {
 
 @media (max-width: 760px) {
   .landing {
-    padding-top: 128px;
+    padding-top: 72px;
   }
 
   .site-header {
-    grid-template-columns: 1fr auto;
-    gap: 10px 16px;
-    min-height: 128px;
-    padding: 12px 16px 14px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-inline: 16px;
   }
 
   .brand {
@@ -1938,34 +2135,6 @@ body {
   .nav-brand img {
     width: clamp(130px, 38vw, 155px);
     max-height: 40px;
-  }
-
-  .header-cta {
-    min-height: 44px;
-    padding-inline: 17px;
-    font-size: 0.88rem;
-  }
-
-  .primary-nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-content: flex-start;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .primary-nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .primary-nav a {
-    min-height: 38px;
-    padding-inline: 13px;
-  }
-
-  .primary-nav .nav-menu-trigger {
-    min-height: 38px;
-    padding-inline: 13px;
   }
 
   .contact-page {
@@ -1989,6 +2158,10 @@ body {
     padding: 24px 18px;
   }
 
+  .contact-name-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .contact-form-actions {
     flex-direction: column;
     align-items: stretch;
@@ -2002,16 +2175,23 @@ body {
     align-self: flex-end;
   }
 
-  .nav-dropdown-panel {
-    width: min(340px, calc(100vw - 24px));
-    padding: 16px;
-  }
-
   .hero {
-    min-height: calc(100svh - 128px);
+    min-height: max(680px, calc(100svh - 72px));
+    align-items: flex-end;
     margin-inline: 10px;
     border-radius: 20px;
-    scroll-margin-top: 128px;
+    scroll-margin-top: 72px;
+  }
+
+  .hero::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgb(9 9 9 / 78%), rgb(9 9 9 / 36%) 70%, rgb(9 9 9 / 12%)),
+      linear-gradient(0deg, rgb(9 9 9 / 54%), transparent 58%);
+    content: "";
+    pointer-events: none;
   }
 
   .hero-image video,
@@ -2020,7 +2200,13 @@ body {
   }
 
   .hero-inner {
-    padding: 56px 24px 28px;
+    position: relative;
+    z-index: 1;
+    padding: 40px 24px 36px;
+  }
+
+  .hero-copy {
+    max-width: 560px;
   }
 
   .eyebrow {
@@ -2029,11 +2215,17 @@ body {
   }
 
   .hero h1 {
-    font-size: 2.6rem;
+    font-size: clamp(2.35rem, 10.5vw, 3rem);
   }
 
   .hero-choices {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .hero-choices .hero-cta {
+    width: 100%;
   }
 
   .product-size-visualizer {
@@ -2434,6 +2626,103 @@ body {
 
 .subpage .track h2 {
   font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+}
+
+.commission-calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin: 2rem 0;
+  padding: clamp(1.25rem, 3.5vw, 2.75rem);
+  border: 1px solid var(--page-line);
+  border-radius: 16px;
+  background: #050505;
+}
+
+.commission-calculator-inputs h2 {
+  margin: 0 0 1.25rem;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 400;
+}
+
+.commission-calculator-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.commission-calculator-fields label {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  color: var(--page-muted);
+  font-size: 0.9rem;
+}
+
+.commission-calculator-fields select,
+.commission-calculator-fields input {
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  padding: 0 14px;
+  border: 1px solid #6f685c;
+  border-radius: 10px;
+  background: #090909;
+  color: var(--page-ink);
+  font: 600 1rem var(--body);
+}
+
+.commission-calculator-fields select:focus-visible,
+.commission-calculator-fields input:focus-visible {
+  border-color: var(--page-oil);
+  outline: 2px solid var(--page-oil);
+  outline-offset: 2px;
+}
+
+.commission-calculator-result {
+  min-width: 0;
+}
+
+.commission-calculator-label {
+  margin: 0;
+  color: var(--page-oil);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.commission-calculator-total {
+  display: block;
+  margin: 0 0 0.8rem;
+  color: var(--page-oil);
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 5.2vw, 4rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.commission-calculator-result dl {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.commission-calculator-result dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--page-muted);
+}
+
+.commission-calculator-result dd {
+  margin: 0;
+  color: var(--page-ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
 .subpage .fine {
@@ -3575,6 +3864,15 @@ body {
 @media (max-width: 760px) {
   .subpage > section:not(.contact-page) {
     padding-block: 48px;
+  }
+
+  .commission-calculator {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .commission-calculator-total {
+    font-size: clamp(2.25rem, 10vw, 3.5rem);
   }
 
   .subpage > section.orderpage {

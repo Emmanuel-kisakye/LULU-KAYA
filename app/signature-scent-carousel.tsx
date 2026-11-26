@@ -37,7 +37,7 @@ export function SignatureScentCard({
   return (
     <ImageOverlayCard
       className={`signature-scent-card${className ? ` ${className}` : ""}`}
-      imageSrc="/reference/img/bottle-50ml.jpg"
+      imageSrc="/reference/img/bottle-50ml-optimized.webp"
       imageAlt=""
       sizes="(max-width: 760px) 260px, 280px"
     >

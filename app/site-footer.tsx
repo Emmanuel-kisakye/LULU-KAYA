@@ -13,7 +13,7 @@ export default function SiteFooter() {
       <div className="footer-main">
         <div className="footer-brand-block">
           <Link className="brand footer-brand" href="/" aria-label="Lulu Kaya home">
-            <Image src="/reference/img/lk-mark.png" alt="" width={34} height={36} />
+            <Image src="/reference/img/lk-mark-optimized.webp" alt="" width={34} height={36} />
             <span>Lulu Kaya</span>
           </Link>
           <p className="footer-slogan">Where Beauty Finds Refuge · Bukoto, Kampala</p>

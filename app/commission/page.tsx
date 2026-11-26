@@ -1,5 +1,6 @@
 import Link from "next/link";
 import siteData from "../site-data.json";
+import CommissionCalculator from "./commission-calculator";
 
 const formatUgx = (amount: number) => amount.toLocaleString("en-UG");
 
@@ -13,6 +14,7 @@ export default function CommissionPage() {
             <h1 id="commission-title">Earn on every bottle you sell.</h1>
             <p>Agents sell at our retail prices and earn a fixed commission on each bottle. Students are welcome, and training is included.</p>
           </div>
+          <CommissionCalculator />
           <section className="track" aria-labelledby="commission-table-title">
             <h2 id="commission-table-title">Commission per bottle</h2>
             <div className="tablebox">
